@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#18483d" name="theme-color"/>
+  <title>
+   Campus LostLink &mdash; Find an item.
+  </title>
+  <link href="style.css?v=20261130a" rel="stylesheet"/>
+  <script defer="" src="script.js?v=20261130a">
+  </script>
+ </head>
+ <body class="board-page">
+  <a class="skip" href="#board">
+   Skip to items
+  </a>
+  <header>
+   <a class="brand" href="index.html">
+    <b>
+     ⌘
+    </b>
+    LostLink
+    <span>
+     CAMPUS
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="index.html#how">
+     How it works
+    </a>
+    <button class="text-button" id="my-reports" type="button">
+     My reports
+     <span id="my-count">
+      0
+     </span>
+    </button>
+   </nav>
+   <button class="button small" data-report="" type="button">
+    Report a lost item
+    <span>
+     &nearrow;
+    </span>
+   </button>
+  </header>
+  <main>
+   <section class="board section" id="board">
+    <div class="section-top reveal">
+     <div>
+      <span class="eyebrow">
+       THE CAMPUS NOTICEBOARD
+      </span>
+      <h2>
+       A familiar item.
+       <br/>
+       <em>
+        A fresh start.
+       </em>
+      </h2>
+     </div>
+     <p>
+      Take a look around. The thing you&rsquo;re
+      <br/>
+      looking for might be right here.
+     </p>
+    </div>
+    <div class="board-actions">
+     <button class="button" data-report="" type="button">
+      Report a lost item +
+     </button>
+     <button class="outline" data-report="Found" type="button">
+      Report a found item +
+     </button>
+    </div>
+    <div aria-label="Live report statistics" class="report-stats" id="board-stats">
+     <div class="stat-card">
+      <span class="stat-label">
+       TOTAL REPORTS
+      </span>
+      <strong class="stat-value" data-stat="total" id="stat-total">
+       0
+      </strong>
+      <small class="stat-note">
+       All active &amp; completed reports in database
+      </small>
+     </div>
+     <div class="stat-card stat-lost">
+      <span class="stat-label">
+       LOST REPORTS
+      </span>
+      <strong class="stat-value" data-stat="lost" id="stat-lost">
+       0
+      </strong>
+      <small class="stat-note">
+       All active &amp; returned lost item reports
+      </small>
+     </div>
+     <div class="stat-card stat-found">
+      <span class="stat-label">
+       FOUND REPORTS
+      </span>
+      <strong class="stat-value" data-stat="found" id="stat-found">
+       0
+      </strong>
+      <small class="stat-note">
+       All active &amp; claimed found item reports
+      </small>
+     </div>
+    </div>
+    <div class="board-tools">
+     <div aria-label="Report type" class="tabs" role="group">
+      <button aria-pressed="true" class="active" data-filter="All" type="button">
+       All items
+      </button>
+      <button aria-pressed="false" data-filter="Lost" type="button">
+       Lost
+      </button>
+      <button aria-pressed="false" data-filter="Found" type="button">
+       Found
+      </button>
+      <button aria-pressed="false" data-filter="Resolved" type="button">
+       Returned / Claimed
+      </button>
+     </div>
+     <div class="search-tools">
+      <label class="search">
+       <span aria-hidden="true">
+        &telrec;
+       </span>
+       <input aria-label="Search items" id="search" placeholder="Search items, places, names..." type="search"/>
+      </label>
+      <select aria-label="Filter by category" id="category">
+       <option value="All">
+        All categories
+       </option>
+       <option value="Electronics">
+        Electronics
+       </option>
+       <option value="Personal items">
+        Personal items
+       </option>
+       <option value="School essentials">
+        School essentials
+       </option>
+       <option value="Clothing">
+        Clothing
+       </option>
+       <option value="Other">
+        Other
+       </option>
+      </select>
+     </div>
+    </div>
+    <div class="result-line">
+     <span aria-live="polite" id="result-count">
+     </span>
+     <button class="text-button" hidden="" id="clear-filters" type="button">
+      Clear filters &times;
+     </button>
+     <label>
+      Sort
+      <select aria-label="Sort items" id="sort">
+       <option value="newest">
+        Newest first
+       </option>
+       <option value="oldest">
+        Oldest first
+       </option>
+      </select>
+     </label>
+    </div>
+    <div class="items" id="items">
+    </div>
+    <div class="empty" hidden="" id="empty">
+     <span>
+      &telrec;
+     </span>
+     <h3 id="empty-title">
+      No items here yet.
+     </h3>
+     <p id="empty-copy">
+      Try another search, or report your item so someone can help.
+     </p>
+     <button class="button" data-report="" type="button">
+      Report an item &nearrow;
+     </button>
+    </div>
+    <p class="demo-note">
+     <span>
+      DATABASE
+     </span>
+     All reports on this noticeboard are live records stored in the Campus LostLink MySQL database.
+    </p>
+   </section>
+  </main>
+  <footer>
+   <a class="brand" href="index.html">
+    <b>
+     ⌘
+    </b>
+    LostLink
+   </a>
+   <p>
+    A student project. A more connected campus.
+   </p>
+   <button aria-pressed="false" class="text-button" id="motion" type="button">
+    Motion: on
+   </button>
+   <a href="#board">
+    Back to top &uarr;
+   </a>
+  </footer>
+  <dialog id="report-dialog">
+   <div class="dialog-head">
+    <span class="eyebrow" id="dialog-eyebrow">
+     ONE SMALL STEP TO A REUNION
+    </span>
+    <button aria-label="Close report form" class="close" data-close="" type="button">
+     &times;
+    </button>
+   </div>
+   <h2 id="dialog-title">
+    Let&rsquo;s get it listed.
+   </h2>
+   <p class="muted" id="dialog-subtitle">
+    Your report will be saved in the Campus LostLink database.
+   </p>
+   <form id="report-form">
+    <div class="form-row">
+     <label>
+      Report type
+      <select name="type" required="">
+       <option value="Lost">
+        Lost
+       </option>
+       <option value="Found">
+        Found
+       </option>
+      </select>
+     </label>
+     <label>
+      Category
+      <select name="category" required="">
+       <option value="Personal items">
+        Personal items
+       </option>
+       <option value="Electronics">
+        Electronics
+       </option>
+       <option value="School essentials">
+        School essentials
+       </option>
+       <option value="Clothing">
+        Clothing
+       </option>
+       <option value="Other">
+        Other
+       </option>
+      </select>
+     </label>
+    </div>
+    <label>
+     Item name
+     <input maxlength="70" name="title" placeholder="e.g. Blue insulated tumbler" required="" type="text"/>
+    </label>
+    <div class="form-row">
+     <label>
+      Location
+      <input maxlength="80" name="location" placeholder="e.g. CICS building" required="" type="text"/>
+     </label>
+     <label>
+      Date lost / found
+      <input name="date" required="" type="date"/>
+     </label>
+    </div>
+    <label>
+     Description
+     <textarea maxlength="700" name="description" placeholder="Color, brand, and where it was last seen. Keep one identifying detail private for verification." required="" rows="3"></textarea>
+    </label>
+    <label id="contact-field-label">
+     Handover or contact instructions
+     <input maxlength="180" name="contact" placeholder="e.g. Ask at the campus lost-and-found desk" required="" type="text"/>
+    </label>
+    <label id="your-name-field-label">
+     Your name
+     <input id="your-name-input" maxlength="150" name="postedBy" placeholder="Enter your full name" required="" type="text"/>
+     <small class="field-helper">Your name will appear on this report so others can identify and contact you.</small>
+    </label>
+    <div class="upload-wrapper">
+     <label class="upload">
+      <span>Photo (optional &middot; JPG, PNG, WebP &middot; up to 5 MB)</span>
+      <input accept="image/jpeg,image/png,image/webp" name="photo" type="file"/>
+      <img alt="Selected item preview" hidden="" id="photo-preview"/>
+     </label>
+     <button class="text-button remove-photo" hidden="" id="remove-photo" type="button">
+      Remove photo &times;
+     </button>
+    </div>
+    <p class="error" id="form-error" role="alert">
+    </p>
+    <button class="button submit" type="submit">
+     Post report
+     <span>
+      &nearrow;
+     </span>
+    </button>
+   </form>
+  </dialog>
+  <dialog id="detail-dialog">
+   <div class="dialog-head">
+    <span class="eyebrow">
+     A POSSIBLE CONNECTION
+    </span>
+    <button aria-label="Close item details" class="close" data-close="" type="button">
+     &times;
+    </button>
+   </div>
+   <div id="detail-content">
+   </div>
+  </dialog>
+  <dialog aria-label="Full-size item photo viewer" class="image-lightbox" id="image-lightbox">
+   <button aria-label="Close full-size image viewer" class="lightbox-close" id="lightbox-close" title="Close (Esc)" type="button">
+    &times;
+   </button>
+   <div class="lightbox-stage" id="lightbox-stage">
+    <img alt="" class="lightbox-img" id="lightbox-img"/>
+    <div class="lightbox-error" hidden="" id="lightbox-error">
+     <span>&telrec;</span>
+     <p>This photo could not be loaded or is currently unavailable.</p>
+    </div>
+    <p class="lightbox-caption" id="lightbox-caption">
+    </p>
+   </div>
+  </dialog>
+  <div class="toast" id="toast" role="status">
+  </div>
+ </body>
+</html>
